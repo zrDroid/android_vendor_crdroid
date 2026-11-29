@@ -41,8 +41,6 @@ else
 # Enable ADB authentication
 PRODUCT_SYSTEM_EXT_PROPERTIES += ro.adb.secure=1
 
-# Set ro.debuggable=0 for userdebug
-PRODUCT_NOT_DEBUGGABLE_IN_USERDEBUG := true
 endif
 
 # Disable extra StrictMode features on all non-engineering builds
@@ -241,9 +239,12 @@ PRODUCT_ARTIFACT_PATH_REQUIREMENT_ALLOWED_LIST += \
 endif
 
 # Root
-ifeq ($(TARGET_BUILD_VARIANT),eng)
+ifneq ($(filter eng userdebug,$(TARGET_BUILD_VARIANT)),)
 PRODUCT_PACKAGES += \
     adb_root
+endif
+
+ifeq ($(TARGET_BUILD_VARIANT),eng)
 ifeq ($(WITH_SU),true)
 PRODUCT_PACKAGES += \
     su
