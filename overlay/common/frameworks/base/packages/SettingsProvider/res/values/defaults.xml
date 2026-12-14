@@ -41,4 +41,8 @@
 
     <!-- Default for Settings.System.VIBRATE_WHEN_RINGING -->
     <bool name="def_vibrate_when_ringing">true</bool>
+
+    <!-- Disable touch sounds and haptic feedback by default. -->
+    <bool name="def_sound_effects_enabled">false</bool>
+    <bool name="def_haptic_feedback">false</bool>
 </resources>
